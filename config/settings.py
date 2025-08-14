@@ -43,6 +43,8 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+
+    'mailings',
 ]
 
 MIDDLEWARE = [
@@ -127,6 +129,10 @@ USE_TZ = True
 # https://docs.djangoproject.com/en/5.2/howto/static-files/
 
 STATIC_URL = 'static/'
+STATICFILES_DIRS = [BASE_DIR / 'static']
+
+MEDIA_URL = "media/"
+MEDIA_ROOT = os.path.join(BASE_DIR, "media")
 
 # Default primary key field type
 # https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field
@@ -135,3 +141,15 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 # Перенаправление неавторизованных пользователей на...
 LOGIN_URL = reverse_lazy('users:login')
+
+# Статусы рассылок
+MAILING_STATUS_CHOICES = (
+    ('created', 'Создана'),     # Рассылка была создана, но еще ни разу не была отправлена
+    ('started', 'Запущена'),    # Рассылка активна и была отправлена хотя бы один раз
+    ('finished', 'Завершена'),  # Время окончания отправки рассылки прошло
+)
+
+MAILING_ATTEMPT_STATUSES = (
+    ('success', 'Успешно'),
+    ('not_success', 'Не успешно'),
+)
