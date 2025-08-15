@@ -13,7 +13,11 @@
                 <button class="btn btn-danger">Удалить</button>
                 <a class="btn btn-success" href="{% url 'mailings:recipient_list' %}" rule="button">Отмена</a>
 
-<!--            {% elif request.resolver_match.view_name == 'mailings:add_mailing' %}-->
+            {% elif request.resolver_match.view_name == 'mailings:message_delete' %}
+                <h3 class="card-text">Вы действительно хотите удалить сообщение из массовой рассылки:</h3>
+                <h3>Тема письма: {{ object.subject }} </h3>
+                <button class="btn btn-danger">Удалить</button>
+                <a class="btn btn-success" href="{% url 'mailings:message_list' %}" rule="button">Отмена</a>
             {% else %}
                 <h3 class="card-text">Вы действительно хотите удалить: '{{ object }}' ?</h3>
                 <button class="btn btn-danger">Удалить</button>

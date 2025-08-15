@@ -1,0 +1,39 @@
+{% extends 'mailings/base.html' %}
+{% load static %}
+
+{% block title %}Текст рассылок{% endblock %}
+
+{% block content %}
+
+<main class="ms-sm-3 col-lg-auto px-md-3 mt-3">
+<div class="d-flex justify-content-end">
+  <a class="btn btn-outline-primary fw-semibold" href="{% url 'mailings:message_add' %}">Добавить сообщение</a>
+</div>
+<table class="table table-striped">
+  <thead>
+    <tr>
+      <th scope="col" style="width:5%">№</th>
+      <th scope="col" style="width:22%">Тема письма</th>
+      <th scope="col" style="width:67%">Текст письма</th>
+      <th scope="col" style="width:9%">Действие</th>
+    </tr>
+  </thead>
+
+
+  <tbody>
+  {% for message in messages %}
+    <tr>
+      <th scope="row">{{ forloop.counter }} - {{ message.id }}</th>
+      <td>{{ message.subject|truncatechars:80 }}</td>
+      <td>{{ message.body|truncatechars:150 }}</td>
+      <td>
+          <a href="{% url 'mailings:message_detail' message.pk %}"> <img src="{% static 'images\icon_detail_16.png' %}" width="20" alt="None"/></a>
+          <a class="ms-3" href="{% url 'mailings:message_edit' message.pk %}"> <img src="{% static 'images\icon_edit_16.png' %}" alt="None"/></a>
+          <a class="ms-3" href="{% url 'mailings:message_delete' message.pk %}"> <img src="{% static 'images\icon_delete_16.png' %}" width="18" alt="None"/></a>
+      </td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+</main>
+{% endblock %}

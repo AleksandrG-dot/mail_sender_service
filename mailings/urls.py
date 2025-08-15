@@ -18,16 +18,33 @@ Including another URLconf
 from mailings.apps import MailingsConfig
 from django.urls import path
 
-from mailings.views import MainView, RecipientListView, RecipientDetailView, RecipientCreateView, RecipientUpdateView, RecipientDeleteView
+from mailings.views import (
+    MainView,
+    RecipientListView,
+    RecipientDetailView,
+    RecipientCreateView,
+    RecipientUpdateView,
+    RecipientDeleteView,
+    MessageListView,
+    MessageDetailView,
+    MessageCreateView,
+    MessageUpdateView,
+    MessageDeleteView,
+
+)
 
 app_name = MailingsConfig.name
 
 urlpatterns = [
     path("", MainView.as_view(), name="main"),
     path("recipients/", RecipientListView.as_view(), name="recipient_list"),
-    path("recipients/<int:pk>/", RecipientDetailView.as_view(), name="recipient_detail"),  #cache_page(60)(RecipientDetailView.as_view())
+    path("recipients/<int:pk>/", RecipientDetailView.as_view(), name="recipient_detail"),  # cache_page(60)(RecipientDetailView.as_view())
     path("recipients/add", RecipientCreateView.as_view(), name="recipient_add"),
     path("recipients/<int:pk>/edit/", RecipientUpdateView.as_view(), name="recipient_edit"),
     path("recipients/<int:pk>/delete/", RecipientDeleteView.as_view(), name="recipient_delete"),
-
+    path("messages/", MessageListView.as_view(), name="message_list"),
+    path("messages/<int:pk>/", MessageDetailView.as_view(), name="message_detail"),  # cache_page(60)(MessageDetailView.as_view())
+    path("messages/new", MessageCreateView.as_view(), name="message_add"),
+    path("messages/<int:pk>/edit/", MessageUpdateView.as_view(), name="message_edit"),
+    path("messages/<int:pk>/delete/", MessageDeleteView.as_view(), name="message_delete"),
 ]

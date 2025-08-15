@@ -1,0 +1,26 @@
+{% extends 'mailings/base.html' %}
+
+{% block content %}
+
+{% if object %}
+<h2 class="md-mt-10" align="center">Редактирование сообщения</h2>
+{% else %}
+<h2 class="md-mt-10" align="center">Добавление сообщения</h2>
+{% endif %}
+
+<div class="container mt-5">
+  <form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    {{ form.as_p }}
+    {{ form.non_field_errors }}
+    <button type="submit" class="btn btn-primary">
+      {% if object %}
+      Сохранить изменения
+      {% else %}
+      Добавить
+      {% endif %}
+    </button>
+    <a href="{% url 'mailings:message_list' %}" class="btn btn-secondary">Отмена</a>
+  </form>
+</div>
+{% endblock %}

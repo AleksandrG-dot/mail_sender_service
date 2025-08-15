@@ -1,0 +1,56 @@
+[
+  {
+    "model": "mailings.recipient",
+    "pk": 1,
+    "fields": {
+      "email": "polychi1@gmail.com",
+      "name": "Иоган Иванович Самтакуюпочтусоздал",
+      "comment": "Очень известный в особо узких кругах  любителей древовидных узкоклювых ястребов спикер"
+    }
+  },
+  {
+    "model": "mailings.recipient",
+    "pk": 2,
+    "fields": {
+      "email": "polychi2@gmail.com",
+      "name": "Иван Абрамов",
+      "comment": "Известный юморист"
+    }
+  },
+  {
+    "model": "mailings.recipient",
+    "pk": 3,
+    "fields": {
+      "email": "polychi3@gmail.com",
+      "name": "Павел Дуров",
+      "comment": "Создатель соцсети VK, мессенджера Telega, криптопроекта TON и еще много чего хорошего."
+    }
+  },
+  {
+    "model": "mailings.recipient",
+    "pk": 4,
+    "fields": {
+      "email": "polychi4@gmail.com",
+      "name": "Ikon Mazak",
+      "comment": ""
+    }
+  },
+  {
+    "model": "mailings.recipient",
+    "pk": 5,
+    "fields": {
+      "email": "polychi5@gmail.com",
+      "name": "Пятый Элемент Расслыкин",
+      "comment": ""
+    }
+  },
+  {
+    "model": "mailings.recipient",
+    "pk": 6,
+    "fields": {
+      "email": "polychi6@gmail.com",
+      "name": "Джордано Бруно",
+      "comment": ""
+    }
+  }
+]
