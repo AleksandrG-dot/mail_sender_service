@@ -1,0 +1,25 @@
+{% extends 'mailings/base.html' %}
+
+{% block content %}
+
+<div class="container mt-5">
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        <div class="text-center">
+            {% if request.resolver_match.view_name == 'mailings:recipient_delete' %}
+                <h3 class="card-text">Вы действительно хотите удалить получателя:</h3>
+                <h3>Имя: {{ object.name }} </h3>
+                <h3>e-mail: {{ object.email }}</h3>
+                <button class="btn btn-danger">Удалить</button>
+                <a class="btn btn-success" href="{% url 'mailings:recipient_list' %}" rule="button">Отмена</a>
+
+<!--            {% elif request.resolver_match.view_name == 'mailings:add_mailing' %}-->
+            {% else %}
+                <h3 class="card-text">Вы действительно хотите удалить: '{{ object }}' ?</h3>
+                <button class="btn btn-danger">Удалить</button>
+                <a class="btn btn-success" href="{% url 'mailings:main' %}" rule="button">Отмена</a>
+            {% endif %}
+        </div>
+    </form>
+</div>
+{% endblock %}

@@ -1,0 +1,41 @@
+{% extends 'mailings/base.html' %}
+{% load static %}
+
+{% block title %}Получатели рассылок{% endblock %}
+
+{% block content %}
+
+<main class="ms-sm-3 col-lg-auto px-md-3 mt-3">
+<div class="d-flex justify-content-end">
+  <a class="btn btn-outline-primary fw-semibold" href="{% url 'mailings:recipient_add' %}">Добавить получателя</a>
+</div>
+<table class="table table-striped">
+  <thead>
+    <tr>
+      <th scope="col">№</th>
+      <th scope="col">Email</th>
+      <th scope="col">Ф.И.О.</th>
+      <th scope="col">Комментарий</th>
+      <th scope="col">Действие</th>
+    </tr>
+  </thead>
+
+
+  <tbody>
+  {% for recipient in recipients %}
+    <tr>
+      <th scope="row">{{ forloop.counter }} - {{ recipient.id }}</th>
+      <td>{{ recipient.email }}</td>
+      <td>{{ recipient.name }}</td>
+      <td>{{ recipient.comment|truncatechars:150 }}</td>
+      <td>
+          <a href="{% url 'mailings:recipient_detail' recipient.pk %}"> <img src="{% static 'images\icon_detail_16.png' %}" width="20" alt="None"/></a>
+          <a class="ms-3" href="{% url 'mailings:recipient_edit' recipient.pk %}"> <img src="{% static 'images\icon_edit_16.png' %}" alt="None"/></a>
+          <a class="ms-3" href="{% url 'mailings:recipient_delete' recipient.pk %}"> <img src="{% static 'images\icon_delete_16.png' %}" width="18" alt="None"/></a>
+      </td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+</main>
+{% endblock %}
