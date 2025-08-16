@@ -1,6 +1,7 @@
 {% extends 'mailings/base.html' %}
+{% load static %}
 
-{% block title %}Каталог товаров{% endblock %}
+{% block title %}MSS{% endblock %}
 
 {% block content %}
 
@@ -9,42 +10,25 @@
         <h1>MSS</h1>
         <p class="lead">Mail Sender Service - Сервис управления рассылками</p>
     </div>
-    <h2 class="pb-2 border-bottom">Columns with icons</h2>
-    <div class="row g-4 py-5 row-cols-1 row-cols-lg-3">
-      <div class="feature col">
-        <div class="feature-icon d-inline-flex align-items-center justify-content-center text-bg-primary bg-gradient fs-2 mb-3">
-          <svg class="bi" width="1em" height="1em"><use xlink:href="#collection"></use></svg>
+    <h2 class="pb-2 border-bottom">Общая статистика</h2>
+
+    <div class="d-flex justify-content-between py-5 text-center">
+        <div class="col-3 mb-3 mb-sm-0">
+            <img class="opacity-50" width="100px" src="{% static 'images/icons8_email_64.png' %}">
+            <p class="mt-3 fs-2 mb-0">{{ mailings }}</p>
+            <p class="fs-4"> рассылок </p>
         </div>
-        <h3 class="fs-2 text-body-emphasis">Featured title</h3>
-        <p>Paragraph of text beneath the heading to explain the heading. We'll add onto it with another sentence and probably just keep going until we run out of words.</p>
-        <a href="#" class="icon-link">
-          Call to action
-          <svg class="bi"><use xlink:href="#chevron-right"></use></svg>
-        </a>
-      </div>
-      <div class="feature col">
-        <div class="feature-icon d-inline-flex align-items-center justify-content-center text-bg-primary bg-gradient fs-2 mb-3">
-          <svg class="bi" width="1em" height="1em"><use xlink:href="#people-circle"></use></svg>
+        <div class="col-3 mb-3 mb-sm-0">
+            <img class="opacity-50" width="100px" src="{% static 'images/icons8_send_email_100.png' %}">
+            <p class="mt-3 fs-2 mb-0">{{ active_mailings }}</p>
+            <p class="fs-4"> активных рассылок </p>
         </div>
-        <h3 class="fs-2 text-body-emphasis">Featured title</h3>
-        <p>Paragraph of text beneath the heading to explain the heading. We'll add onto it with another sentence and probably just keep going until we run out of words.</p>
-        <a href="#" class="icon-link">
-          Call to action
-          <svg class="bi"><use xlink:href="#chevron-right"></use></svg>
-        </a>
-      </div>
-      <div class="feature col">
-        <div class="feature-icon d-inline-flex align-items-center justify-content-center text-bg-primary bg-gradient fs-2 mb-3">
-          <svg class="bi" width="1em" height="1em"><use xlink:href="#toggles2"></use></svg>
+        <div class="col-3 mb-3 mb-sm-0">
+            <img class="opacity-50" width="100px" src="{% static 'images/icons8_standing_man_100.png' %}">
+            <p class="mt-3 fs-2 mb-0">{{ recipients }}</p>
+            <p class="fs-4"> получателей </p>
         </div>
-        <h3 class="fs-2 text-body-emphasis">Featured title</h3>
-        <p>Paragraph of text beneath the heading to explain the heading. We'll add onto it with another sentence and probably just keep going until we run out of words.</p>
-        <a href="#" class="icon-link">
-          Call to action
-          <svg class="bi"><use xlink:href="#chevron-right"></use></svg>
-        </a>
-      </div>
     </div>
-  </div>
+</div>
 
 {% endblock %}

@@ -12,6 +12,13 @@ class MainView(TemplateView):
 
     template_name = "mailings/main.html"
 
+    def get_context_data(self, **kwargs):
+        """Метод добавления дополнительных параметров в контекст."""
+        context = super().get_context_data(**kwargs)
+        context["mailings"] = Mailing.objects.filter().distinct().count()  #filter(is_disabled=False).
+        context["active_mailings"] = Mailing.objects.filter(status="started").distinct().count()
+        context["recipients"] = Recipient.objects.filter().distinct().count()
+        return context
 
 class RecipientListView(ListView):
     """Класс для отображения списка клиентов."""
