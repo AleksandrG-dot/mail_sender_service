@@ -1,10 +1,11 @@
-from django.shortcuts import render
-from django.urls import reverse_lazy
+from django.shortcuts import redirect
+from django.urls import reverse_lazy, reverse
 from django.views.generic import TemplateView, ListView, DetailView
 from django.views.generic.edit import CreateView, UpdateView, DeleteView
 
 from .forms import RecipientForm, MessageForm, MailingFormCreate, MailingFormUpdate
 from .models import Recipient, Message, Mailing
+from .services import MailingService
 
 
 class MainView(TemplateView):
@@ -132,3 +133,14 @@ class MailingDeleteView(DeleteView):  #(LoginRequiredMixin, PermissionRequiredMi
     model = Mailing
     success_url = reverse_lazy("mailings:mailing_list")
     template_name = "mailings/confirm_delete.html"
+
+class MailingSendMailing(DeleteView):
+    """Представление для подтверждения отправки рассылки"""
+
+    model = Mailing
+    success_url = reverse_lazy("mailings:mailing_list")
+    template_name = "mailings/confirm_send_mailing.html"
+
+    def form_valid(self, form):
+        MailingService.send_mailing(None,self.kwargs['pk'])
+        return redirect(reverse("mailings:mailing_list"))

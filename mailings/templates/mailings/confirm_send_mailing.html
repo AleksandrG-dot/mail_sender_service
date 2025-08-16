@@ -1,0 +1,20 @@
+{% extends 'mailings/base.html' %}
+
+{% block content %}
+
+<div class="container mt-5">
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        <div class="text-center">
+            <h3 class="card-text">Вы действительно хотите отправить рассылку:</h3>
+            <br>
+            <h4>Сообщение: {{ mailing.message|truncatechars:80 }} </h4>
+            <h4>Со статусом: {{ mailing.get_status_display }} </h4>
+            <h4>Даты: {{ mailing.start_at|date:"d.m.y H:i" }} - {{ mailing.end_at|date:"d.m.y H:i" }} </h4>
+            <br>
+            <button class="btn btn-primary">Отправить</button>
+            <a class="btn btn-success" href="{% url 'mailings:mailing_list' %}" rule="button">Отмена</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

@@ -44,6 +44,7 @@
           <a href="{% url 'mailings:mailing_detail' mailing.pk %}"> <img src="{% static 'images\icon_detail_16.png' %}" width="20" alt="None"/></a>
           <a class="ms-3" href="{% url 'mailings:mailing_edit' mailing.pk %}"> <img src="{% static 'images\icon_edit_16.png' %}" alt="None"/></a>
           <a class="ms-3" href="{% url 'mailings:mailing_delete' mailing.pk %}"> <img src="{% static 'images\icon_delete_16.png' %}" width="18" alt="None"/></a>
+          <a class="ms-3" href="{% url 'mailings:send_mailing' mailing.pk %}"> <img src="{% static 'images\icon_send_mailing_16.png' %}" width="19" alt="None"/></a>
       </td>
     </tr>
   {% endfor %}
