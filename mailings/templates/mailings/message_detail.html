@@ -1,18 +1,18 @@
 {% extends "mailings/base.html" %}
 {% block content %}
 
-    <div class="d-flex justify-content-center mt-5">
-         <div class="card col-9">
-            <div class="card-header">
-                 Тема письма: {{ message.subject }}
-            </div>
-            <div class="card-body">
-                <p class="card-text">{{ message.body|linebreaks }}</p>
-            </div>
-            <div class="card-footer text-primary-emphasis text-end">
-                <a href="{% url 'mailings:message_list' %}" class="btn btn-sm btn-primary">Назад</a>
-            </div>
+<div class="d-flex justify-content-center mt-5">
+     <div class="card col-9">
+        <div class="card-header">
+             Тема письма: {{ message.subject }}
+        </div>
+        <div class="card-body">
+            <p class="card-text">{{ message.body|linebreaks }}</p>
+        </div>
+        <div class="card-footer text-primary-emphasis text-end">
+            <a href="{% url 'mailings:message_list' %}" class="btn btn-sm btn-primary">Назад</a>
         </div>
     </div>
+</div>
 
 {% endblock %}

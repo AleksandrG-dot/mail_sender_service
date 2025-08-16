@@ -1,0 +1,53 @@
+{% extends 'mailings/base.html' %}
+{% load static %}
+
+{% block title %}Текст рассылок{% endblock %}
+
+{% block content %}
+
+<main class="ms-sm-3 col-lg-auto px-md-3 mt-3">
+<div class="d-flex justify-content-end">
+  <a class="btn btn-outline-primary fw-semibold" href="{% url 'mailings:mailing_add' %}">Добавить рассылку</a>
+</div>
+<table class="table table-striped">
+  <thead>
+    <tr>
+      <th scope="col">№</th>
+      <th scope="col">Начало отправки</th>
+      <th scope="col">Завершение отправки</th>
+      <th scope="col">Статус</th>
+      <th scope="col">Сообщение</th>
+      <th scope="col">Получатели</th>
+      <th scope="col">Действие</th>
+    </tr>
+  </thead>
+
+
+  <tbody>
+  {% for mailing in mailings %}
+    <tr>
+<!--      <th scope="row" class="{% if mailing.is_disabled %}text-secondary{% else %}text-primary{% endif %}">{{ forloop.counter }} - {{ mailing.id }}</th>-->
+      <th scope="row">{{ forloop.counter }}</th>
+      <td>{{ mailing.start_at|date:"d.m.y H:i" }}</td>
+      <td>{{ mailing.end_at|date:"d.m.y H:i" }}</td>
+      <td>{{ mailing.get_status_display }}</td>
+      <td>{{ mailing.message|truncatechars:100 }}</td>
+      <td>
+        {{ mailing.recipients.count }}
+<!--        <br>-->
+<!--        {% for recipient in mailing.recipients.all %}-->
+<!--        {{ recipient }};-->
+<!--        <br>-->
+<!--        {% endfor %}-->
+      </td>
+      <td>
+          <a href="{% url 'mailings:mailing_detail' mailing.pk %}"> <img src="{% static 'images\icon_detail_16.png' %}" width="20" alt="None"/></a>
+          <a class="ms-3" href="{% url 'mailings:mailing_edit' mailing.pk %}"> <img src="{% static 'images\icon_edit_16.png' %}" alt="None"/></a>
+          <a class="ms-3" href="{% url 'mailings:mailing_delete' mailing.pk %}"> <img src="{% static 'images\icon_delete_16.png' %}" width="18" alt="None"/></a>
+      </td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+</main>
+{% endblock %}

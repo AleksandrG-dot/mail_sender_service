@@ -8,18 +8,34 @@
         <div class="text-center">
             {% if request.resolver_match.view_name == 'mailings:recipient_delete' %}
                 <h3 class="card-text">Вы действительно хотите удалить получателя:</h3>
+                <br>
                 <h3>Имя: {{ object.name }} </h3>
                 <h3>e-mail: {{ object.email }}</h3>
+                <br>
                 <button class="btn btn-danger">Удалить</button>
                 <a class="btn btn-success" href="{% url 'mailings:recipient_list' %}" rule="button">Отмена</a>
 
             {% elif request.resolver_match.view_name == 'mailings:message_delete' %}
                 <h3 class="card-text">Вы действительно хотите удалить сообщение из массовой рассылки:</h3>
+                <br>
                 <h3>Тема письма: {{ object.subject }} </h3>
+                <br>
                 <button class="btn btn-danger">Удалить</button>
                 <a class="btn btn-success" href="{% url 'mailings:message_list' %}" rule="button">Отмена</a>
+            {% elif request.resolver_match.view_name == 'mailings:mailing_delete' %}
+                <h3 class="card-text">Вы действительно хотите удалить рассылку:</h3>
+                <br>
+                <h4>Сообщение: {{ mailing.message|truncatechars:80 }} </h4>
+                <h4>Со статусом: {{ mailing.get_status_display }} </h4>
+                <h4>Даты: {{ mailing.start_at|date:"d.m.y H:i" }} - {{ mailing.end_at|date:"d.m.y H:i" }} </h4>
+                <br>
+                <button class="btn btn-danger">Удалить</button>
+                <a class="btn btn-success" href="{% url 'mailings:mailing_list' %}" rule="button">Отмена</a>
             {% else %}
-                <h3 class="card-text">Вы действительно хотите удалить: '{{ object }}' ?</h3>
+                <h3 class="card-text">Вы действительно хотите удалить: </h3>
+                <br>
+                <h3>'{{ object }}'</h3>
+                <br>
                 <button class="btn btn-danger">Удалить</button>
                 <a class="btn btn-success" href="{% url 'mailings:main' %}" rule="button">Отмена</a>
             {% endif %}

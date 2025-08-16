@@ -24,7 +24,7 @@
   <tbody>
   {% for recipient in recipients %}
     <tr>
-      <th scope="row">{{ forloop.counter }} - {{ recipient.id }}</th>
+      <th scope="row">{{ forloop.counter }}</th>
       <td>{{ recipient.email }}</td>
       <td>{{ recipient.name }}</td>
       <td>{{ recipient.comment|truncatechars:150 }}</td>

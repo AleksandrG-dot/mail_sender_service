@@ -3,8 +3,8 @@ from django.urls import reverse_lazy
 from django.views.generic import TemplateView, ListView, DetailView
 from django.views.generic.edit import CreateView, UpdateView, DeleteView
 
-from .forms import RecipientForm, MessageForm
-from .models import Recipient, Message
+from .forms import RecipientForm, MessageForm, MailingFormCreate, MailingFormUpdate
+from .models import Recipient, Message, Mailing
 
 
 class MainView(TemplateView):
@@ -50,6 +50,7 @@ class RecipientDeleteView(DeleteView): #(LoginRequiredMixin, PermissionRequiredM
     template_name = "mailings/confirm_delete.html"
     success_url = reverse_lazy("mailings:recipient_list")
 
+
 class MessageListView(ListView):  #(LoginRequiredMixin, ListView):
     """Класс для отображения списка сообщений для массовой рассылки."""
 
@@ -62,6 +63,7 @@ class MessageDetailView(DetailView):  #(LoginRequiredMixin, PermissionRequiredMi
 
     model = Message
     context_object_name = "message"
+
 
 class MessageCreateView(CreateView):  #(LoginRequiredMixin, PermissionRequiredMixin, CreateView):
     """Класс для добавления нового сообщения."""
@@ -85,3 +87,41 @@ class MessageDeleteView(DeleteView):  #(LoginRequiredMixin, PermissionRequiredMi
     model = Message
     template_name = "mailings/confirm_delete.html"
     success_url = reverse_lazy("mailings:message_list")
+
+
+class MailingListView(ListView):  #(LoginRequiredMixin, ListView):
+    """Класс для отображения списка рассылок."""
+
+    model = Mailing
+    context_object_name = "mailings"
+
+
+class MailingDetailView(DetailView):  #(LoginRequiredMixin, PermissionRequiredMixin, DetailView):
+    """Класс для отображения полной информации о рассылке."""
+
+    model = Mailing
+    context_object_name = "mailing"
+
+
+class MailingCreateView(CreateView):  #(LoginRequiredMixin, PermissionRequiredMixin, CreateView):
+    """Класс для добавления новой рассылки."""
+
+    model = Mailing
+    form_class = MailingFormCreate
+    success_url = reverse_lazy("mailings:mailing_list")
+
+
+class MailingUpdateView(UpdateView):  #(LoginRequiredMixin, UpdateView):
+    """Класс для редактирования рассылки."""
+
+    model = Mailing
+    form_class = MailingFormUpdate
+    success_url = reverse_lazy("mailings:mailing_list")
+
+
+class MailingDeleteView(DeleteView):  #(LoginRequiredMixin, PermissionRequiredMixin, DeleteView):
+    """Класс для удаления рассылки."""
+
+    model = Mailing
+    success_url = reverse_lazy("mailings:mailing_list")
+    template_name = "mailings/confirm_delete.html"

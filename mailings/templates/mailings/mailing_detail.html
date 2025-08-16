@@ -1,0 +1,29 @@
+{% extends "mailings/base.html" %}
+{% block content %}
+<div class="d-flex justify-content-center mt-5">
+     <div class="card col-9">
+        <div class="card-header">
+             Тема сообщения: {{ mailing.message.subject }}
+        </div>
+        <div class="card-body">
+            <h5 class="card-title">Статус: {{ mailing.get_status_display }}</h5>
+            <h5 class="card-title">Период: {{ mailing.start_at|date:"d.m.y H:i" }} - {{ mailing.end_at|date:"d.m.y H:i" }}</h5>
+            <br>
+            <h5 class="card-title">Текст сообщения</h5>
+            <p class="card-text">{{ mailing.message.body|linebreaks }}</p>
+            <br>
+            <h5 class="card-title">К рассылке подключены: </h5>
+            <p class="card-text">
+                {% for recipient in mailing.recipients.all %}
+                {{ recipient }}
+                <br>
+                {% endfor %}
+
+            </p>
+        </div>
+        <div class="card-footer text-primary-emphasis text-end">
+            <a href="{% url 'mailings:mailing_list' %}" class="btn btn-sm btn-primary">Назад</a>
+        </div>
+    </div>
+</div>
+{% endblock %}
