@@ -1,0 +1,30 @@
+{% extends "mailings/base.html" %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header">
+                    <h3>Вход в систему</h3>
+                </div>
+                <div class="card-body">
+                    {% if form.errors %}
+                        <div class="alert alert-danger">
+                            Неверный email или пароль
+                        </div>
+                    {% endif %}
+
+                    <form method="post">
+                        {% csrf_token %}  <!-- Защита от CSRF атак -->
+                        {{ form.as_p }}
+                        <button type="submit" class="btn btn-primary">Войти</button>
+                        <a href="{% url 'mailings:main' %}" class="btn btn-secondary">Отмена</a>
+                        <p class="mt-2"><a href="{% url 'users:password_reset' %}">Забыли пароль?</a></p>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

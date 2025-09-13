@@ -33,7 +33,7 @@ class MessageForm(StyleFormMixin, forms.ModelForm):
 
 
 class MailingFormUpdate(StyleFormMixin, forms.ModelForm):
-    """Форма для добавления или редактирования рассылок."""
+    """Форма для редактирования рассылок."""
 
     class Meta:
         model = Mailing
@@ -41,7 +41,7 @@ class MailingFormUpdate(StyleFormMixin, forms.ModelForm):
 
 
 class MailingFormCreate(StyleFormMixin, forms.ModelForm):
-    """Форма для добавления или редактирования рассылок."""
+    """Форма для добавления рассылок."""
 
     class Meta:
         model = Mailing
