@@ -1,0 +1,98 @@
+[
+  {
+    "model": "users.user",
+    "pk": 1,
+    "fields": {
+      "password": "pbkdf2_sha256$1000000$NYko7EnadLkdnWFd54XCT0$Qgdjy+tDpVuIy/klfJHpbMWF+gIRAFOK1hlgsViupJ4=",
+      "last_login": "2025-09-17T15:15:26.137Z",
+      "is_superuser": true,
+      "first_name": "ADMIN",
+      "last_name": "ADMIN",
+      "is_staff": true,
+      "is_active": true,
+      "date_joined": "2025-09-14T10:40:30Z",
+      "username": null,
+      "email": "admin@skystore.ru",
+      "avatar": "",
+      "phone": null,
+      "country": "RU",
+      "token": null,
+      "groups": [
+        1
+      ],
+      "user_permissions": []
+    }
+  },
+  {
+    "model": "users.user",
+    "pk": 2,
+    "fields": {
+      "password": "pbkdf2_sha256$1000000$46GVUBi5xBmcQ2FDiVDAHn$UzAGihLVszGKCWCSTHqeQVzSwU7MrQ+7jfCXEWwi2sE=",
+      "last_login": "2025-09-17T15:59:35.590Z",
+      "is_superuser": false,
+      "first_name": "user_1",
+      "last_name": "user_1",
+      "is_staff": false,
+      "is_active": true,
+      "date_joined": "2025-09-14T10:41:11Z",
+      "username": "user_1",
+      "email": "user1@skystore.ru",
+      "avatar": "",
+      "phone": "+79998877666",
+      "country": "RU",
+      "token": null,
+      "groups": [
+        2
+      ],
+      "user_permissions": []
+    }
+  },
+  {
+    "model": "users.user",
+    "pk": 3,
+    "fields": {
+      "password": "pbkdf2_sha256$1000000$NqaMuNNjZBwu4smromIe3h$7RSfCVPSBb2bSDmbwzx6YbZL9sWYp59hj93rm41Y9Aw=",
+      "last_login": "2025-09-17T15:57:14.645Z",
+      "is_superuser": false,
+      "first_name": "user_2",
+      "last_name": "user_2",
+      "is_staff": false,
+      "is_active": true,
+      "date_joined": "2025-09-14T10:42:42Z",
+      "username": "user_2",
+      "email": "user2@skystore.ru",
+      "avatar": "",
+      "phone": "+79996655444",
+      "country": "RU",
+      "token": null,
+      "groups": [
+        2
+      ],
+      "user_permissions": []
+    }
+  },
+  {
+    "model": "users.user",
+    "pk": 4,
+    "fields": {
+      "password": "pbkdf2_sha256$1000000$nJbNUiLtCvlmKaF1BYLScu$x667XcIWxbhdk6Swg3JlzL+d6H6B0gq7w6C+smuWzOI=",
+      "last_login": "2025-09-17T17:01:37.237Z",
+      "is_superuser": false,
+      "first_name": "manager_1",
+      "last_name": "manager_1",
+      "is_staff": false,
+      "is_active": true,
+      "date_joined": "2025-09-14T10:45:31Z",
+      "username": "manager_1",
+      "email": "manager1@skystore.ru",
+      "avatar": "",
+      "phone": "+79996622777",
+      "country": "RU",
+      "token": null,
+      "groups": [
+        1
+      ],
+      "user_permissions": []
+    }
+  }
+]

@@ -1,18 +1,8 @@
 from django import forms
 from django.contrib.auth.forms import AuthenticationForm, SetPasswordForm, UserCreationForm
-from django.forms import BooleanField
 
+from mailings.forms import StyleFormMixin
 from users.models import User
-
-
-class StyleFormMixin:
-    def __init__(self, *args, **kwargs):
-        super().__init__(*args, **kwargs)
-        for field_name, field in self.fields.items():
-            if isinstance(field, BooleanField):
-                field.widget.attrs["class"] = "form-check-input"
-            else:
-                field.widget.attrs["class"] = "form-control"
 
 
 class UserRegistrationForm(UserCreationForm):
@@ -62,3 +52,11 @@ class UserAuthenticationForm(StyleFormMixin, AuthenticationForm):
 class UserSetPasswordForm(StyleFormMixin, SetPasswordForm):
     def __init__(self, *args, **kwargs):
         super(UserSetPasswordForm, self).__init__(*args, **kwargs)
+
+
+class UserFormList(StyleFormMixin, AuthenticationForm):
+    """Форма для авторизации пользователей."""
+
+    class Meta:
+        model = User
+        fields = "__all__"

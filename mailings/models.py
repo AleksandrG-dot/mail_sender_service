@@ -1,6 +1,7 @@
 from django.db import models
 
 from config.settings import MAILING_ATTEMPT_STATUSES, MAILING_STATUS_CHOICES
+from users.models import User
 
 
 class Recipient(models.Model):
@@ -13,6 +14,15 @@ class Recipient(models.Model):
     comment = models.TextField(
         verbose_name="Комментарий", help_text="Добавьте комментарий по получателю", null=True, blank=True
     )
+    owner = models.ForeignKey(
+        User,
+        on_delete=models.CASCADE,
+        related_name="recipients",
+        verbose_name="Ответственный",
+        help_text="Укажите ответственного за получателя",
+        blank=False,
+        null=True,
+    )
 
     def __str__(self):
         return f"{self.email}, name: {self.name}"
@@ -20,7 +30,7 @@ class Recipient(models.Model):
     class Meta:
         verbose_name = "Получатель"
         verbose_name_plural = "Получатели"
-        ordering = ["name"]
+        ordering = ["email"]
 
 
 class Message(models.Model):
@@ -28,6 +38,15 @@ class Message(models.Model):
 
     subject = models.CharField(max_length=150, verbose_name="Тема письма", help_text="Введите тему письма")
     body = models.TextField(verbose_name="Текст письма", help_text="Введите текст письма")
+    owner = models.ForeignKey(
+        User,
+        on_delete=models.CASCADE,
+        related_name="messages",
+        verbose_name="Ответственный",
+        help_text="Укажите ответственного за сообщение",
+        blank=False,
+        null=True,
+    )
 
     def __str__(self):
         return f"{self.subject}: {self.body[:50]}"
@@ -61,6 +80,16 @@ class Mailing(models.Model):
     recipients = models.ManyToManyField(
         Recipient, verbose_name="Получатели", help_text="Выберите получателей сообщений"
     )
+    owner = models.ForeignKey(
+        User,
+        on_delete=models.CASCADE,
+        related_name="mailings",
+        verbose_name="Ответственный",
+        help_text="Укажите ответственного за рассылку",
+        blank=False,
+        null=True,
+    )
+    is_disabled = models.BooleanField(default=False, verbose_name="отключена")  # в коде не использовал
 
     def __str__(self):
         return f"{self.start_at}-{self.end_at} {self.status} {self.message}"
@@ -69,6 +98,9 @@ class Mailing(models.Model):
         verbose_name = "Рассылка"
         verbose_name_plural = "Рассылки"
         ordering = ["start_at", "end_at"]
+        permissions = [
+            ("can_disable_mailing", "может отключить рассылку"),
+        ]
 
 
 class MailingAttempt(models.Model):

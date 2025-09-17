@@ -6,16 +6,26 @@
 {% block content %}
 
 <main class="ms-sm-3 col-lg-auto px-md-3 mt-3">
-<div class="d-flex justify-content-end">
-  <a class="btn btn-outline-primary fw-semibold" href="{% url 'mailings:message_add' %}">Добавить сообщение</a>
-</div>
+{% if perms.mailings.add_message %}
+  <div class="d-flex justify-content-end">
+    <a class="btn btn-outline-primary fw-semibold" href="{% url 'mailings:message_add' %}">Добавить сообщение</a>
+  </div>
+{% endif %}
 <table class="table table-striped">
   <thead>
     <tr>
-      <th scope="col" style="width:5%">№</th>
-      <th scope="col" style="width:22%">Тема письма</th>
-      <th scope="col" style="width:67%">Текст письма</th>
-      <th scope="col" style="width:9%">Действие</th>
+      {% if perms.users.can_block_user %}
+        <th scope="col" style="width:2%">№</th>
+        <th scope="col" style="width:19%">Тема письма</th>
+        <th scope="col" style="width:53%">Текст письма</th>
+        <th scope="col" style="width:17%">Ответственный</th>
+        <th scope="col" style="width:9%">Действие</th>
+      {% else %}
+        <th scope="col" style="width:2%">№</th>
+        <th scope="col" style="width:22%">Тема письма</th>
+        <th scope="col" style="width:67%">Текст письма</th>
+        <th scope="col" style="width:9%">Действие</th>
+      {% endif %}
     </tr>
   </thead>
 
@@ -23,13 +33,22 @@
   <tbody>
   {% for message in messages %}
     <tr>
-      <th scope="row">{{ forloop.counter }} - {{ message.id }}</th>
+      <th scope="row">{{ forloop.counter }}</th>
       <td>{{ message.subject|truncatechars:80 }}</td>
       <td>{{ message.body|truncatechars:150 }}</td>
+      {% if perms.users.can_block_user %}
+        <td>{{ message.owner }}</td>
+      {% endif %}
       <td>
+        {% if perms.mailings.view_message %}
           <a href="{% url 'mailings:message_detail' message.pk %}"> <img src="{% static 'images\icon_detail_16.png' %}" width="20" alt="None"/></a>
+        {% endif %}
+        {% if perms.mailings.change_message %}
           <a class="ms-3" href="{% url 'mailings:message_edit' message.pk %}"> <img src="{% static 'images\icon_edit_16.png' %}" alt="None"/></a>
+        {% endif %}
+        {% if perms.mailings.delete_message %}
           <a class="ms-3" href="{% url 'mailings:message_delete' message.pk %}"> <img src="{% static 'images\icon_delete_16.png' %}" width="18" alt="None"/></a>
+        {% endif %}
       </td>
     </tr>
   {% endfor %}

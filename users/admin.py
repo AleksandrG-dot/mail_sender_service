@@ -12,6 +12,5 @@ class UserAdmin(admin.ModelAdmin):
         "country",
         "phone",
         "avatar",
-        "password",
     )
     search_fields = ("email",)

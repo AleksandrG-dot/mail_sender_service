@@ -6,9 +6,11 @@
 {% block content %}
 
 <main class="ms-sm-3 col-lg-auto px-md-3 mt-3">
-<div class="d-flex justify-content-end">
-  <a class="btn btn-outline-primary fw-semibold" href="{% url 'mailings:mailing_add' %}">Добавить рассылку</a>
-</div>
+{% if perms.mailings.add_mailing %}
+  <div class="d-flex justify-content-end">
+    <a class="btn btn-outline-primary fw-semibold" href="{% url 'mailings:mailing_add' %}">Добавить рассылку</a>
+  </div>
+{% endif %}
 <table class="table table-striped">
   <thead>
     <tr>
@@ -18,6 +20,9 @@
       <th scope="col">Статус</th>
       <th scope="col">Сообщение</th>
       <th scope="col">Получатели</th>
+      {% if perms.users.can_block_user %}
+        <th scope="col">Ответственный</th>
+      {% endif %}
       <th scope="col">Действие</th>
     </tr>
   </thead>
@@ -26,25 +31,30 @@
   <tbody>
   {% for mailing in mailings %}
     <tr>
-<!--      <th scope="row" class="{% if mailing.is_disabled %}text-secondary{% else %}text-primary{% endif %}">{{ forloop.counter }} - {{ mailing.id }}</th>-->
-      <th scope="row">{{ forloop.counter }}</th>
-      <td>{{ mailing.start_at|date:"d.m.y H:i" }}</td>
-      <td>{{ mailing.end_at|date:"d.m.y H:i" }}</td>
-      <td>{{ mailing.get_status_display }}</td>
-      <td>{{ mailing.message|truncatechars:100 }}</td>
-      <td>
+      <th scope="row" class="{% if mailing.is_disabled %}text-secondary{% endif %}">{{ forloop.counter }}</th>
+      <td class="{% if mailing.is_disabled %}text-secondary{% endif %}">{{ mailing.start_at|date:"d.m.y H:i" }}</td>
+      <td class="{% if mailing.is_disabled %}text-secondary{% endif %}">{{ mailing.end_at|date:"d.m.y H:i" }}</td>
+      <td class="{% if mailing.is_disabled %}text-secondary{% endif %}">{{ mailing.get_status_display }}</td>
+      <td class="{% if mailing.is_disabled %}text-secondary{% endif %}">{{ mailing.message|truncatechars:100 }}</td>
+      <td class="{% if mailing.is_disabled %}text-secondary{% endif %}">
         {{ mailing.recipients.count }}
-<!--        <br>-->
-<!--        {% for recipient in mailing.recipients.all %}-->
-<!--        {{ recipient }};-->
-<!--        <br>-->
-<!--        {% endfor %}-->
       </td>
+      {% if perms.users.can_block_user %}
+        <td>{{ mailing.owner }}</td>
+      {% endif %}
       <td>
+        {% if perms.mailings.view_mailing %}
           <a href="{% url 'mailings:mailing_detail' mailing.pk %}"> <img src="{% static 'images\icon_detail_16.png' %}" width="20" alt="None"/></a>
+        {% endif %}
+        {% if perms.mailings.change_mailing or perms.mailings.can_disable_mailing %}
           <a class="ms-3" href="{% url 'mailings:mailing_edit' mailing.pk %}"> <img src="{% static 'images\icon_edit_16.png' %}" alt="None"/></a>
+        {% endif %}
+        {% if perms.mailings.delete_mailing %}
           <a class="ms-3" href="{% url 'mailings:mailing_delete' mailing.pk %}"> <img src="{% static 'images\icon_delete_16.png' %}" width="18" alt="None"/></a>
+        {% endif %}
+        {% if not mailing.is_disabled %}
           <a class="ms-3" href="{% url 'mailings:send_mailing' mailing.pk %}"> <img src="{% static 'images\icon_send_mailing_16.png' %}" width="19" alt="None"/></a>
+        {% endif %}
       </td>
     </tr>
   {% endfor %}

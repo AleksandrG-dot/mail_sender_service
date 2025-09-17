@@ -1,0 +1,49 @@
+{% extends 'mailings/base.html' %}
+{% load static %}
+
+{% block title %}Рассылки{% endblock %}
+
+{% block content %}
+
+<main class="ms-sm-3 col-lg-auto px-md-3 mt-3">
+{% if perms.mailings.add_mailing %}
+  <div class="d-flex justify-content-end">
+    <a class="btn btn-outline-primary fw-semibold" href="{% url 'mailings:mailing_add' %}">Добавить рассылку</a>
+  </div>
+{% endif %}
+<table class="table table-striped">
+  <thead>
+    <tr>
+      <th scope="col">№</th>
+      <th scope="col">e-mail</th>
+      <th scope="col">Имя пользователя</th>
+      <th scope="col">Страна</th>
+      <th scope="col">Телефон</th>
+      <th scope="col">Фото</th>
+      <th scope="col">Активен</th>
+    </tr>
+  </thead>
+
+
+  <tbody>
+  {% for user in users %}
+    <tr>
+      <th scope="row" class="{% if not user.is_active %}text-secondary{% endif %}">{{ forloop.counter }}</th>
+      <td class="{% if not user.is_active %}text-secondary{% endif %}">{{ user.email }}</td>
+      <td class="{% if not user.is_active %}text-secondary{% endif %}">{{ user.username }}</td>
+      <td class="{% if not user.is_active %}text-secondary{% endif %}">{{ user.country }}</td>
+      <td class="{% if not user.is_active %}text-secondary{% endif %}">{{ user.phone }}</td>
+      <td class="{% if not user.is_active %}text-secondary{% endif %}">{{ user.avatar }}</td>
+      <td>
+        <form method="post" action="{% url 'users:toggle_user_active' user.id %}" class="toggle-user-form">
+          {% csrf_token %}
+          <input type="checkbox" name="is_active" {% if user.is_active %}checked{% endif %}
+                 onchange="this.form.submit()" class="user-active-checkbox">
+        </form>
+      </td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+</main>
+{% endblock %}
