@@ -28,7 +28,7 @@ class MailingService:
         except smtplib.SMTPException as e:
             MailingService.save_attempt(status="not_success", mailing=mailing, response=e)
         else:
-            MailingService.save_attempt(status="success", mailing=mailing)
+            MailingService.save_attempt(status="success", mailing=mailing, response=response)
         finally:
             return redirect(reverse("mailings:mailing_list"))
 

@@ -1,0 +1,33 @@
+{% extends 'mailings/base.html' %}
+{% load static %}
+
+{% block title %}MSS - Статистика{% endblock %}
+
+{% block content %}
+
+<div class="container px-4 py-5" id="featured-3">
+    <div class="pricing-header px-3 py-3 pt-md-5 pb-md-4 mx-auto text-center">
+        <h1>MSS</h1>
+        <p class="lead">Mail Sender Service - Сервис управления рассылками</p>
+    </div>
+    <h2 class="pb-2 border-bottom">Общая статистика</h2>
+
+    <div class="d-flex justify-content-between py-5 text-center">
+        <div class="col-3 mb-3 mb-sm-0">
+            <img class="opacity-50" width="100px" src="{% static 'images/icons8_email_64.png' %}">
+            <p class="fs-4">Количество отправленных сообщений:</p>
+            <p class="mt-3 fs-2 mb-0">{{ total }}</p>
+        </div>
+        <div class="col-3 mb-3 mb-sm-0">
+            <img class="opacity-50" width="100px" src="{% static 'images/email_ok.png' %}">
+            <p class="fs-4"> Количество успешных попыток: </p>
+            <p class="mt-3 fs-2 mb-0">{{ success }}</p>
+        </div>
+        <div class="col-3 mb-3 mb-sm-0">
+            <img class="opacity-50" width="100px" src="{% static 'images/email_error.png' %}">
+            <p class="fs-4">Количество неуспешных попыток</p>
+            <p class="mt-3 fs-2 mb-0">{{ not_success }}</p>
+        </div>
+    </div>
+</div>
+{% endblock %}

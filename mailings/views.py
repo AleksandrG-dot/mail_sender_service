@@ -6,7 +6,7 @@ from django.views.generic import DetailView, ListView, TemplateView
 from django.views.generic.edit import CreateView, DeleteView, UpdateView
 
 from .forms import MailingFormCreate, MailingFormUpdate, MailingManagerFormUpdate, MessageForm, RecipientForm
-from .models import Mailing, Message, Recipient
+from .models import Mailing, Message, Recipient, MailingAttempt
 from .services import MailingService
 
 
@@ -257,3 +257,30 @@ class MailingSendMailing(LoginRequiredMixin, UserPassesTestMixin, DeleteView):
         UserPassesTestMixin даёт возможность отправлять рассылки если она не отключена (is_disabled=True)
         """
         return not self.get_object().is_disabled
+
+
+class StatisticsView(LoginRequiredMixin, TemplateView):
+    """Класс для отображения страницы со статистикой по рассылкам."""
+
+    template_name = "mailings/statistics.html"
+
+    def get_context_data(self, **kwargs):
+        """Метод для добавления дополнительных параметров в контекст."""
+
+        context = super().get_context_data(**kwargs)
+        user = self.request.user
+        mailings = user.mailings.all()
+
+        successful = 0
+        not_successful = 0
+
+        for mailing in mailings:
+            if mailing.attempts.filter(status="success"):
+                successful += 1
+            elif mailing.attempts.filter(status="not_success"):
+                not_successful += 1
+        context["total"] = successful + not_successful
+        context["success"] = successful
+        context["not_success"] = not_successful
+
+        return context

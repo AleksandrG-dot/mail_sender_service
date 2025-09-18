@@ -21,6 +21,12 @@
             <a class="nav-link" href="{% url 'users:users_list' %}">Пользователи</a>
           </li>
         {% endif %}
+      {% if not perms.users.can_block_user %}
+          <li class="nav-item">
+            <a class="nav-link" href="{% url 'mailings:statistics' %}">Статистика</a>
+          </li>
+      {% endif %}
+
       {% endif %}
     </ul>
 

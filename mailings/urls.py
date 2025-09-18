@@ -36,6 +36,7 @@ from mailings.views import (
     MailingUpdateView,
     MailingDeleteView,
     MailingSendMailing,
+    StatisticsView,
 )
 
 app_name = MailingsConfig.name
@@ -58,4 +59,5 @@ urlpatterns = [
     path("mailings/<int:pk>/edit/", MailingUpdateView.as_view(), name="mailing_edit"),
     path("mailings/<int:pk>/delete/", MailingDeleteView.as_view(), name="mailing_delete"),
     path("mailings/<int:pk>/send/", MailingSendMailing.as_view(), name="send_mailing"),
+    path("statistics/", StatisticsView.as_view(), name="statistics"),
 ]
