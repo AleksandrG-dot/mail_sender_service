@@ -28,7 +28,7 @@
     "pk": 2,
     "fields": {
       "password": "pbkdf2_sha256$1000000$46GVUBi5xBmcQ2FDiVDAHn$UzAGihLVszGKCWCSTHqeQVzSwU7MrQ+7jfCXEWwi2sE=",
-      "last_login": "2025-09-17T15:59:35.590Z",
+      "last_login": "2025-09-18T19:30:19.494Z",
       "is_superuser": false,
       "first_name": "user_1",
       "last_name": "user_1",
@@ -52,7 +52,7 @@
     "pk": 3,
     "fields": {
       "password": "pbkdf2_sha256$1000000$NqaMuNNjZBwu4smromIe3h$7RSfCVPSBb2bSDmbwzx6YbZL9sWYp59hj93rm41Y9Aw=",
-      "last_login": "2025-09-17T15:57:14.645Z",
+      "last_login": "2025-09-18T16:24:37.231Z",
       "is_superuser": false,
       "first_name": "user_2",
       "last_name": "user_2",
@@ -76,7 +76,7 @@
     "pk": 4,
     "fields": {
       "password": "pbkdf2_sha256$1000000$nJbNUiLtCvlmKaF1BYLScu$x667XcIWxbhdk6Swg3JlzL+d6H6B0gq7w6C+smuWzOI=",
-      "last_login": "2025-09-17T17:01:37.237Z",
+      "last_login": "2025-09-18T18:31:09.829Z",
       "is_superuser": false,
       "first_name": "manager_1",
       "last_name": "manager_1",

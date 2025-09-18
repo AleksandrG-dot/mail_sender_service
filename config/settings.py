@@ -163,6 +163,17 @@ MAILING_ATTEMPT_STATUSES = (
     ('not_success', 'Не успешно'),
 )
 
+# Используем Redis в качестве кеша и задаем его параметры
+CACHE_ENABLED = True
+if CACHE_ENABLED:
+    CACHES = {
+        'default': {
+            'BACKEND': 'django.core.cache.backends.redis.RedisCache',
+            'LOCATION': 'redis://127.0.0.1:6379/1',
+        }
+    }
+
+
 # Настройки почты
 EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
 EMAIL_HOST = os.getenv('EMAIL_HOST')

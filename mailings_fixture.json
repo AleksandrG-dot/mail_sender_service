@@ -1,1 +1,282 @@
-[{"model": "mailings.recipient", "pk": 1, "fields": {"email": "polychi1@gmail.com", "name": "Иоган Иванович Самтакуюпочтусоздал", "comment": "Очень известный в особо узких кругах  любителей древовидных узкоклювых ястребов спикер"}}, {"model": "mailings.recipient", "pk": 2, "fields": {"email": "polychi2@gmail.com", "name": "Иван Абрамов", "comment": "Известный юморист"}}, {"model": "mailings.recipient", "pk": 3, "fields": {"email": "polychi3@gmail.com", "name": "Павел Дуров", "comment": "Создатель соцсети VK, мессенджера Telega, криптопроекта TON и еще много чего хорошего."}}, {"model": "mailings.recipient", "pk": 4, "fields": {"email": "polychi4@gmail.com", "name": "Ikon Mazak", "comment": ""}}, {"model": "mailings.recipient", "pk": 5, "fields": {"email": "polychi5@gmail.com", "name": "Пятый Элемент Расслыкин", "comment": ""}}, {"model": "mailings.recipient", "pk": 6, "fields": {"email": "polychi6@gmail.com", "name": "Джордано Бруно", "comment": ""}}, {"model": "mailings.message", "pk": 1, "fields": {"subject": "Вам скидка от DisagneStudios", "body": "Вам предоставлена скидка на разработку дизайна домашнего интерьера от компании DisagneStudios. Акция действительна в течении 3 дней!!!\r\n\r\n<Ссылка на сайт>\r\n\r\nС уважением, Ваш менеджер,\r\nИван Сергеевич Петров\r\n+7 922 20 789 55"}}, {"model": "mailings.message", "pk": 2, "fields": {"subject": "Напоминание об окончании лета 2025", "body": "\"Ох... Как август??? да вы шутите.\" - первая мысль после того как видите это сообщение??\r\nОпять не ожидали что время пролетит так быстро? Ведь вы, наверняка не успели насладиться этим летом? \r\nВот, положа руку на сердце, признайтесь себе Вы хотели провести это лето именно так? А все почему?? Скажете работа, семья. Ребенка нужно отвезти в то в одно место, то в другое. \r\nИ что же делать? Семья - это святое и никуда от этого не деться. Да и вы знали о чем говорят исследования. Да именно о том что человек в конце своей жизни больше всего жалеет о том что не прожил жизнь как хотел и мало уделял времени общению с близкими. Так что выиграть время, сократив общение с семьей и друзьями - явно не выход.\r\nЧто еще отбирает у нас так много времени и сил. Правильно, это работа и учеба. Учеба тоже святое, тут даже без вопросов.\r\n\"Ты предлагаешь уволиться?\" - спросите меня. Нет, конечно, смените сферу деятельности.\r\nВот вы знали на сколько прибыла может быть торговля на рынке? А знали их сколько существует? А знали на сколько это увлекательно?\r\nА вот если вы еще и лудоман? То для Вас и время пройдет не заметно.\r\nНаша компания предлагает обучение торговле на бирже. Поддерживаем все виды бирж и торговли. И главное, что мы еще и брокер.\r\nУ нас одни из самых выгодных тарифов для торговли. Очень низкие комисии.\r\nВы спросите как мы этого добились? А все очень просто, наши клиенты в 90% просто тупо сливают депозиты. А так как мы не выводим свои сделки в реальный стакан, то для нас фактически потерь нет. Мы просто тупо забираем все ваши деньги и по этому можем говорить вам все что угодно.\r\nНаши высококвалифицированные менеджеры по продажам будут вас обзванивать до посинения.\r\nВ общем, с нами выгодно. Приходите к нам.\r\nНаши клиенты сливают двухмесячную зарплату всего за 2 недели.\r\n\r\nВаш брокер MaxiBroker.\r\n+1789456789\r\nИ не забывайте, у нас есть официальная регистрация в каком-то офшоре, куда Вы вряд ли полетите разбираться из-за своих 500 баксов."}}, {"model": "mailings.message", "pk": 3, "fields": {"subject": "What happens to your app when you hit your monthly API call limit?", "body": "Hi <user_name>,\r\n\r\n Hope you are enjoying using our Exchange Rates Data API!\r\n \r\nDo you know what would happen to your application if you hit your API requests limit? Not really sure? Well, we got you covered! Learn about it from our blog about exceeding monthly API requests.\r\n\r\n\r\nThe APIService team"}}, {"model": "mailings.message", "pk": 4, "fields": {"subject": "Оповещение системы безопасности", "body": "Вход в аккаунт на устройстве Windows\r\n\t<user_email>\r\nМы заметили, что в ваш аккаунт Google выполнен вход на устройстве Windows. Если это вы, ничего делать не нужно. А если нет, то мы поможем вам защитить аккаунт.\r\nПосмотреть действия\r\nВы также можете посмотреть действия, связанные с безопасностью, на этой странице:\r\nhttps://myaccount.google.com/notifications"}}, {"model": "mailings.message", "pk": 5, "fields": {"subject": "Письмо 3", "body": "письмо для удаления"}}]
+[
+  {
+    "model": "mailings.recipient",
+    "pk": 1,
+    "fields": {
+      "email": "polychi1@gmail.com",
+      "name": "Иоган Иванович Самтакуюпочтусоздал",
+      "comment": "Очень известный в особо узких кругах  любителей древовидных узкоклювых ястребов спикер",
+      "owner": 2
+    }
+  },
+  {
+    "model": "mailings.recipient",
+    "pk": 2,
+    "fields": {
+      "email": "polychi2@gmail.com",
+      "name": "Иван Абрамов",
+      "comment": "Известный юморист",
+      "owner": 2
+    }
+  },
+  {
+    "model": "mailings.recipient",
+    "pk": 3,
+    "fields": {
+      "email": "polychi3@gmail.com",
+      "name": "Павел Дуров",
+      "comment": "Создатель соцсети VK, мессенджера Telega, криптопроекта TON и еще много чего хорошего.",
+      "owner": 2
+    }
+  },
+  {
+    "model": "mailings.recipient",
+    "pk": 4,
+    "fields": {
+      "email": "polychi4@gmail.com",
+      "name": "Ikon Mazak",
+      "comment": "",
+      "owner": 2
+    }
+  },
+  {
+    "model": "mailings.recipient",
+    "pk": 5,
+    "fields": {
+      "email": "polychi5@gmail.com",
+      "name": "Пятый Элемент Расслыкин",
+      "comment": "",
+      "owner": 3
+    }
+  },
+  {
+    "model": "mailings.recipient",
+    "pk": 6,
+    "fields": {
+      "email": "polychi6@gmail.com",
+      "name": "Джордано Бруно",
+      "comment": "",
+      "owner": 3
+    }
+  },
+  {
+    "model": "mailings.recipient",
+    "pk": 9,
+    "fields": {
+      "email": "asd@asd.ru",
+      "name": "1",
+      "comment": "",
+      "owner": 2
+    }
+  },
+  {
+    "model": "mailings.recipient",
+    "pk": 10,
+    "fields": {
+      "email": "potta4edu@gmail.com",
+      "name": "Александр",
+      "comment": "",
+      "owner": 3
+    }
+  },
+  {
+    "model": "mailings.message",
+    "pk": 1,
+    "fields": {
+      "subject": "Вам скидка от DisagneStudios",
+      "body": "Вам предоставлена скидка на разработку дизайна домашнего интерьера от компании DisagneStudios. Акция действительна в течении 3 дней!!!\r\n\r\n<Ссылка на сайт>\r\n\r\nС уважением, Ваш менеджер,\r\nИван Сергеевич Петров\r\n+7 922 20 789 55",
+      "owner": 3
+    }
+  },
+  {
+    "model": "mailings.message",
+    "pk": 2,
+    "fields": {
+      "subject": "Напоминание об окончании лета 2025",
+      "body": "\"Ох... Как август??? да вы шутите.\" - первая мысль после того как видите это сообщение??\r\nОпять не ожидали что время пролетит так быстро? Ведь вы, наверняка не успели насладиться этим летом?\r\nВот, положа руку на сердце, признайтесь себе Вы хотели провести это лето именно так? А все почему?? Скажете работа, семья. Ребенка нужно отвезти в то в одно место, то в другое. \r\nИ что же делать? Семья - это святое и никуда от этого не деться. Да и вы знали о чем говорят исследования. Да именно о том что человек в конце своей жизни больше всего жалеет о том что не прожил жизнь как хотел и мало уделял времени общению с близкими. Так что выиграть время, сократив общение с семьей и друзьями - явно не выход.\r\nЧто еще отбирает у нас так много времени и сил. Правильно, это работа и учеба. Учеба тоже святое, тут даже без вопросов.\r\n\"Ты предлагаешь уволиться?\" - спросите меня. Нет, конечно, смените сферу деятельности.\r\nВот вы знали на сколько прибыла может быть торговля на рынке? А знали их сколько существует? А знали на сколько это увлекательно?\r\nА вот если вы еще и лудоман? То для Вас и время пройдет не заметно.\r\nНаша компания предлагает обучение торговле на бирже. Поддерживаем все виды бирж и торговли. И главное, что мы еще и брокер.\r\nУ нас одни из самых выгодных тарифов для торговли. Очень низкие комиссии.\r\nВы спросите как мы этого добились? А все очень просто, наши клиенты в 90% просто тупо сливают депозиты. А так как мы не выводим свои сделки в реальный стакан, то для нас фактически потерь нет. Мы просто тупо забираем все ваши деньги и по этому можем говорить вам все что угодно.\r\nНаши высококвалифицированные менеджеры по продажам будут вас обзванивать до посинения.\r\nВ общем, с нами выгодно. Приходите к нам.\r\nНаши клиенты сливают двухмесячную зарплату всего за 2 недели.\r\n\r\nВаш брокер MaxiBroker.\r\n+1789456789\r\nИ не забывайте, у нас есть официальная регистрация в каком-то офшоре, куда Вы вряд ли полетите разбираться из-за своих 500 баксов.",
+      "owner": 3
+    }
+  },
+  {
+    "model": "mailings.message",
+    "pk": 3,
+    "fields": {
+      "subject": "What happens to your app when you hit your monthly API call limit?",
+      "body": "Hi <user_name>,\r\n\r\n Hope you are enjoying using our Exchange Rates Data API!\r\n \r\nDo you know what would happen to your application if you hit your API requests limit? Not really sure? Well, we got you covered! Learn about it from our blog about exceeding monthly API requests.\r\n\r\n\r\nThe APIService team",
+      "owner": 2
+    }
+  },
+  {
+    "model": "mailings.message",
+    "pk": 4,
+    "fields": {
+      "subject": "Оповещение системы безопасности",
+      "body": "Вход в аккаунт на устройстве Windows\r\n\t<user_email>\r\nМы заметили, что в ваш аккаунт Google выполнен вход на устройстве Windows. Если это вы, ничего делать не нужно. А если нет, то мы поможем вам защитить аккаунт.\r\nПосмотреть действия\r\nВы также можете посмотреть действия, связанные с безопасностью, на этой странице:\r\nhttps://myaccount.google.com/notifications",
+      "owner": 2
+    }
+  },
+  {
+    "model": "mailings.mailing",
+    "pk": 1,
+    "fields": {
+      "start_at": "2025-08-17T11:25:00Z",
+      "end_at": "2025-10-30T11:25:00Z",
+      "status": "started",
+      "message": 1,
+      "owner": 3,
+      "is_disabled": false,
+      "recipients": [
+        1,
+        2,
+        4,
+        6,
+        10
+      ]
+    }
+  },
+  {
+    "model": "mailings.mailing",
+    "pk": 2,
+    "fields": {
+      "start_at": "2025-08-01T11:25:00Z",
+      "end_at": "2025-08-20T11:25:00Z",
+      "status": "created",
+      "message": 3,
+      "owner": 2,
+      "is_disabled": false,
+      "recipients": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        10
+      ]
+    }
+  },
+  {
+    "model": "mailings.mailing",
+    "pk": 3,
+    "fields": {
+      "start_at": "2024-08-01T13:46:00Z",
+      "end_at": "2025-06-10T13:46:00Z",
+      "status": "finished",
+      "message": 4,
+      "owner": 2,
+      "is_disabled": false,
+      "recipients": [
+        1,
+        6,
+        10
+      ]
+    }
+  },
+  {
+    "model": "mailings.mailing",
+    "pk": 4,
+    "fields": {
+      "start_at": "2025-10-20T13:47:00Z",
+      "end_at": "2025-07-08T13:47:00Z",
+      "status": "started",
+      "message": 4,
+      "owner": 2,
+      "is_disabled": false,
+      "recipients": [
+        1,
+        4,
+        6,
+        10
+      ]
+    }
+  },
+  {
+    "model": "mailings.mailing",
+    "pk": 6,
+    "fields": {
+      "start_at": "2025-09-17T18:00:00Z",
+      "end_at": "2025-10-08T18:00:00Z",
+      "status": "started",
+      "message": 2,
+      "owner": 2,
+      "is_disabled": false,
+      "recipients": [
+        9,
+        1,
+        2,
+        6,
+        10
+      ]
+    }
+  },
+  {
+    "model": "mailings.mailingattempt",
+    "pk": 3,
+    "fields": {
+      "created_at": "2025-08-16T20:49:09.248Z",
+      "status": "not_success",
+      "server_response": "(550, b'spam message rejected. Please visit https://help.mail.ru/notspam-support/id?c=ba31GBBWon-udD-DLb9yMMFYKsPtMfc3nE6qgjNg-1RHsjd5sv1J-3f1eFsfsj0hZ-tn7yUBJZUfAAAAEt0BAFd7AAk~ or  report details to abuse@corp.mail.ru. Error code: 18F5AD6D7FA25610833F74AE3072BF2DC32A58C137F731ED82AA4E9C54FB60337937B247FB49FDB25B78F577213DB21FEF67EB6795250125. ID: 0000001F0001DD1209007B57.')",
+      "mailing": 3
+    }
+  },
+  {
+    "model": "mailings.mailingattempt",
+    "pk": 14,
+    "fields": {
+      "created_at": "2025-09-18T15:57:40.246Z",
+      "status": "success",
+      "server_response": "1",
+      "mailing": 6
+    }
+  },
+  {
+    "model": "mailings.mailingattempt",
+    "pk": 15,
+    "fields": {
+      "created_at": "2025-09-18T15:58:29.806Z",
+      "status": "not_success",
+      "server_response": "(550, b'spam message rejected. Please visit https://help.mail.ru/notspam-support/id?c=-AAzJuPOU4yAb67QS_AgMMFYKsPtMfc3nE6qgjNg-1RHsjd5sv1J-9jEoNJo-LZDZ-tn7yUBJZUEAAAA3eIBAEZnITE~ or  report details to abuse@corp.mail.ru. Error code: 263300F88C53CEE3D0AE6F803020F04BC32A58C137F731ED82AA4E9C54FB60337937B247FB49FDB2D2A0C4D843B6F868EF67EB6795250125. ID: 000000040001E2DD31216746.')",
+      "mailing": 3
+    }
+  },
+  {
+    "model": "mailings.mailingattempt",
+    "pk": 16,
+    "fields": {
+      "created_at": "2025-09-18T15:59:21.362Z",
+      "status": "success",
+      "server_response": "1",
+      "mailing": 2
+    }
+  },
+  {
+    "model": "mailings.mailingattempt",
+    "pk": 17,
+    "fields": {
+      "created_at": "2025-09-18T15:59:21.371Z",
+      "status": "success",
+      "server_response": "1",
+      "mailing": 2
+    }
+  },
+  {
+    "model": "mailings.mailingattempt",
+    "pk": 18,
+    "fields": {
+      "created_at": "2025-09-18T15:59:48.543Z",
+      "status": "success",
+      "server_response": "1",
+      "mailing": 6
+    }
+  },
+  {
+    "model": "mailings.mailingattempt",
+    "pk": 19,
+    "fields": {
+      "created_at": "2025-09-18T16:00:24.258Z",
+      "status": "not_success",
+      "server_response": "(550, b'spam message rejected. Please visit https://help.mail.ru/notspam-support/id?c=pCpATsTj1nSAjKvBbqzLjA44h905mttMSZHyiKirnukU2BwNRNqKEv3hHlvwuopvZ-tn7yUBJZUWAAAAUd8BAFUz-CM~ or  report details to abuse@corp.mail.ru. Error code: 4E402AA474D6E3C4C1AB8C808CCBAC6EDD87380E4CDB9A3988F29149E99EABA80D1CD814128ADA445B1EE1FD6F8ABAF0EF67EB6795250125. ID: 000000160001DF5123F83355.')",
+      "mailing": 4
+    }
+  }
+]

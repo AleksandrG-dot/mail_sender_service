@@ -8,9 +8,17 @@
 
 
 ### Наполнение данными
+Создать суперпользователя с LOGIN: admin@skystore.ru PASS: 123qwe (НЕ ОБЯЗАТЕЛЬНО)  
+`python manage.py createadmin`
+
+Дюбавление прав и групп пользователей:  
+`python manage.py add_permissions_groups`  
+
 Добавление пользователей !!!Включая администратора  
 (admin@skystore.ru, user1@skystore.ru, user2@skystore.ru, manager1@skystore.ru) PASS: 123qwe  
 `python manage.py add_users`  
 
-Создать суперпользователя с LOGIN: admin@skystore.ru PASS: 123qwe  
-`python manage.py createadmin`
+Наполнение данными рассылок:
+получателей рассылок (клиентов, Recipient), сообщений (Message), рассылок (Mailing) попыток рассылок (MailingAttempt)  
+`python manage.py add_mailings`
+

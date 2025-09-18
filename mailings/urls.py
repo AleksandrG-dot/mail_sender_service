@@ -14,6 +14,7 @@ Including another URLconf
     1. Import the include() function: from django.urls import include, path
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
+from django.views.decorators.cache import cache_page
 
 from mailings.apps import MailingsConfig
 from django.urls import path
@@ -44,17 +45,17 @@ app_name = MailingsConfig.name
 urlpatterns = [
     path("", MainView.as_view(), name="main"),
     path("recipients/", RecipientListView.as_view(), name="recipient_list"),
-    path("recipients/<int:pk>/", RecipientDetailView.as_view(), name="recipient_detail"),  # cache_page(60)(RecipientDetailView.as_view())
+    path("recipients/<int:pk>/", cache_page(60)(RecipientDetailView.as_view()), name="recipient_detail"),
     path("recipients/add", RecipientCreateView.as_view(), name="recipient_add"),
     path("recipients/<int:pk>/edit/", RecipientUpdateView.as_view(), name="recipient_edit"),
     path("recipients/<int:pk>/delete/", RecipientDeleteView.as_view(), name="recipient_delete"),
-    path("messages/", MessageListView.as_view(), name="message_list"),
-    path("messages/<int:pk>/", MessageDetailView.as_view(), name="message_detail"),  # cache_page(60)(MessageDetailView.as_view())
+    path("messages/", cache_page(60)(MessageListView.as_view()), name="message_list"),
+    path("messages/<int:pk>/", MessageDetailView.as_view(), name="message_detail"),
     path("messages/new", MessageCreateView.as_view(), name="message_add"),
     path("messages/<int:pk>/edit/", MessageUpdateView.as_view(), name="message_edit"),
     path("messages/<int:pk>/delete/", MessageDeleteView.as_view(), name="message_delete"),
-    path("mailings/", MailingListView.as_view(), name="mailing_list"),
-    path("mailings/<int:pk>/", MailingDetailView.as_view(), name="mailing_detail"),  #cache_page(60)(MailingDetailView.as_view())
+    path("mailings/", cache_page(60)(MailingListView.as_view()), name="mailing_list"),
+    path("mailings/<int:pk>/", MailingDetailView.as_view(), name="mailing_detail"),
     path("mailings/new", MailingCreateView.as_view(), name="mailing_add"),
     path("mailings/<int:pk>/edit/", MailingUpdateView.as_view(), name="mailing_edit"),
     path("mailings/<int:pk>/delete/", MailingDeleteView.as_view(), name="mailing_delete"),
